@@ -1,109 +1,45 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#083b1e">
-  <meta name="description" content="Soluções em Saúde e Segurança do Trabalho em Maceió - AL. PGR, PCMSO, LTCAT, eSocial e consultoria em SST.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ESPAÇO Segurança do Trabalho | Maceió - AL">
-  <meta property="og:description" content="Cuidando de pessoas, protegendo o seu negócio. Soluções em Saúde e Segurança do Trabalho.">
-  <title>ESPAÇO Segurança do Trabalho | Maceió - AL</title>
-  <style>
-    :root{--v900:#083b1e;--v800:#0d562b;--v700:#136f36;--v600:#1b8b42;--v50:#e8f5ec;--bg:#f4f6f5;--borda:#d7e2db;--texto:#1c241f;--muted:#5c6961}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{font-family:Arial,Helvetica,sans-serif;color:var(--texto);background:#fff;line-height:1.55}
-    a{text-decoration:none;color:inherit}
-    a:focus-visible{outline:3px solid #f5c400;outline-offset:3px}
-    .wrap{width:min(1120px,92%);margin:0 auto}
-    .topbar{background:var(--v900);color:#fff;font-size:12px;padding:8px 0}
-    .topbar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-    header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px rgba(0,0,0,.08);border-bottom:1px solid #e6eee9}
-    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 0}
-    .logo{display:flex;align-items:center;gap:9px;font-weight:900;color:var(--v800);font-size:21px}
-    .logo-mark{font-size:30px;line-height:1;color:var(--v600)}
-    .logo small{display:block;background:var(--v800);color:#fff;font-size:8px;letter-spacing:.6px;padding:2px 5px;border-radius:2px;margin-top:2px}
-    .menu{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700}
-    .menu a{padding:6px;color:#233028}.menu a:hover{color:var(--v600)}
-    .cta{background:var(--v600);color:#fff!important;padding:10px 16px!important;border-radius:999px}
-    .hero{background:linear-gradient(110deg,#062211 0%,rgba(13,86,43,.96) 58%,rgba(19,111,54,.82) 100%);color:#fff;padding:64px 0;border-bottom:4px solid var(--v600)}
-    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
-    .hero h1{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.08;margin-bottom:16px;max-width:680px}
-    .hero p{color:#e4f1e8;margin-bottom:24px;max-width:570px;font-size:17px}
-    .btn-w{display:inline-block;background:#fff;color:var(--v800);font-weight:800;font-size:14px;padding:12px 19px;border-radius:999px}
-    .helmet-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:34px;text-align:center}
-    .helmet-pill{display:inline-block;background:#f5c400;color:var(--v900);font-weight:900;font-size:23px;padding:13px 20px;border-radius:12px}
-    .helmet-pill span{display:block;background:var(--v900);color:#fff;font-size:9px;padding:3px 7px;border-radius:3px;margin-top:5px}
-    .sec{padding:54px 0}.sec-title{text-align:center;margin-bottom:28px}
-    .sec-title h2{color:var(--v800);font-size:clamp(24px,3vw,30px);font-weight:800}
-    .sec-title p{color:var(--muted);font-size:14px;margin-top:6px}
-    .grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
-    .card{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:22px 16px;text-align:center;box-shadow:0 5px 14px rgba(13,86,43,.05)}
-    .card h3{color:var(--v800);font-size:16px;margin-bottom:7px}.card p{color:var(--muted);font-size:13px}
-    .why{background:var(--bg);padding:48px 0}.why-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}
-    .why-box{background:var(--v800);color:#fff;border-radius:12px;padding:34px;text-align:center}
-    .why-box strong{display:block;font-size:22px;margin-bottom:8px}
-    .why h2{color:var(--v800);font-size:25px}.why p{color:var(--muted);font-size:14px;margin-top:7px}
-    .why ul{list-style:none;display:grid;gap:9px;margin-top:16px;font-size:14px;font-weight:700}
-    .band{background:linear-gradient(90deg,var(--v900),var(--v600));color:#fff;padding:18px 0;text-align:center;font-size:13px;font-weight:700}
-    .contact{background:#fff;padding:48px 0}.contact-box{background:var(--bg);border:1px solid var(--borda);border-radius:14px;padding:28px;text-align:center}
-    .contact-box h2{color:var(--v800);margin-bottom:8px}.contact-box p{color:var(--muted);margin-bottom:16px}
-    .email{display:inline-block;color:var(--v800);font-weight:800;text-decoration:underline;text-underline-offset:3px}
-    footer{background:#121714;color:#dce5df;padding:25px 0;font-size:12.5px}
-    footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-    @media(max-width:760px){.hero-grid,.why-grid{grid-template-columns:1fr}.nav{align-items:flex-start}.menu{gap:7px}.hero{padding:46px 0}.helmet-box{padding:24px}}
-    @media(max-width:480px){.topbar .wrap{display:block}.topbar span{display:block;margin:2px 0}.menu{width:100%}.menu a{padding:5px 3px}.cta{padding:8px 12px!important}.sec{padding:42px 0}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESPAÇO Segurança do Trabalho</title>
+<style>
+:root{--g:#0d562b;--g2:#1b8b42;--bg:#f4f7f5;--line:#d7e2db;--txt:#1c241f}*{box-sizing:border-box}body{margin:0;font:15px Arial,sans-serif;color:var(--txt);background:#fff}button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:var(--g2);color:white;font-weight:700}.secondary{background:#eef4ef;color:var(--g)}header{padding:16px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:15px;flex-wrap:wrap}header strong{color:var(--g);font-size:20px}.nav{display:flex;gap:9px;flex-wrap:wrap}.hero{padding:70px 7%;background:linear-gradient(110deg,#083b1e,#1b8b42);color:white}.hero h1{font-size:clamp(32px,5vw,52px);max-width:700px;margin:0 0 16px}.hero p{max-width:650px;line-height:1.6}.section{padding:42px 7%}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.card,.panel{border:1px solid var(--line);border-radius:12px;padding:18px;background:white}.card h3{color:var(--g)}.muted{color:#607067}.hidden{display:none!important}.wrap{max-width:1200px;margin:auto;padding:28px 5%}.login{max-width:430px;margin:35px auto}.field{display:grid;gap:6px;margin:13px 0}.field input,.field select{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:7px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button.active{background:var(--g)}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5ece7;font-size:14px}th{color:var(--g)}.tablewrap{overflow:auto}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.notice{padding:12px;border-radius:8px;background:#fff8df;color:#755600;margin:12px 0}.ok{background:#e5f7eb;color:#166534}.error{background:#fee2e2;color:#991b1b}footer{background:#121714;color:#e4ebe6;padding:25px 7%}@media(max-width:600px){.hero{padding:45px 6%}.wrap{padding:20px 4%}}
+</style>
 </head>
 <body>
-  <div class="topbar"><div class="wrap">
-    <!-- CONFIRMAR antes de publicar: e-mail e demais canais oficiais de contato. -->
-    <span>Maceió - AL</span><span>Atendimento em Saúde e Segurança do Trabalho</span>
-  </div></div>
-  <header>
-    <div class="wrap nav">
-      <a class="logo" href="#inicio" aria-label="ESPAÇO Segurança do Trabalho - início">
-        <span class="logo-mark" aria-hidden="true">+</span><span>ESPAÇO<small>SEGURANÇA DO TRABALHO</small></span>
-      </a>
-      <nav class="menu" aria-label="Navegação principal">
-        <a href="#inicio">Início</a><a href="#sobre">Sobre Nós</a><a href="#servicos">Serviços</a><a href="#contato" class="cta">Solicite um orçamento</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="hero" id="inicio"><div class="wrap hero-grid">
-      <div><h1>Cuidando de pessoas, protegendo o seu negócio!</h1>
-        <p>Soluções em Saúde e Segurança do Trabalho, com compromisso, experiência e foco na prevenção.</p>
-        <a class="btn-w" href="#contato">Entre em contato</a>
-      </div>
-      <div class="helmet-box" aria-label="ESPAÇO Segurança do Trabalho"><div class="helmet-pill">+ ESPAÇO<span>SEGURANÇA DO TRABALHO</span></div></div>
-    </div></section>
-    <section class="sec" id="servicos"><div class="wrap">
-      <div class="sec-title"><h2>Nossos Serviços</h2><p>Soluções para apoiar sua empresa na gestão de Saúde e Segurança do Trabalho.</p></div>
-      <div class="grid5">
-        <article class="card"><h3>PGR</h3><p>Programa de Gerenciamento de Riscos.</p></article>
-        <article class="card"><h3>PCMSO</h3><p>Programa de Controle Médico de Saúde Ocupacional.</p></article>
-        <article class="card"><h3>LTCAT</h3><p>Laudo Técnico das Condições Ambientais do Trabalho.</p></article>
-        <article class="card"><h3>eSocial</h3><p>Adequação e suporte em informações de SST.</p></article>
-        <article class="card"><h3>Consultoria em SST</h3><p>Orientação e suporte especializado para sua empresa.</p></article>
-      </div>
-    </div></section>
-    <section class="why" id="sobre"><div class="wrap why-grid">
-      <div class="why-box"><strong>Prevenir é sempre a melhor escolha!</strong><span>ESPAÇO Segurança do Trabalho — Maceió/AL</span></div>
-      <div><h2>Por que escolher a ESPAÇO Segurança?</h2><p>Soluções práticas e personalizadas para apoiar a segurança e a saúde no ambiente de trabalho.</p>
-        <ul><li>✓ Atendimento personalizado</li><li>✓ Foco na prevenção de riscos</li><li>✓ Suporte em Saúde e Segurança do Trabalho</li><li>✓ Compromisso com as necessidades da sua empresa</li></ul>
-      </div>
-    </div></section>
-    <div class="band">Prevenção e cuidado | Atendimento personalizado | Parceria com sua empresa</div>
-    <section class="contact" id="contato"><div class="wrap"><div class="contact-box">
-      <h2>Solicite um orçamento</h2><p>Entre em contato para conversar sobre as necessidades de Saúde e Segurança do Trabalho da sua empresa.</p>
-      <!-- CONFIRMAR se este endereço de e-mail é válido e monitorado antes de publicar. -->
-      <a class="email" href="mailto:contato@espacoseguranca.com.br">contato@espacoseguranca.com.br</a>
-      <p style="margin:14px 0 0">Maceió - AL</p>
-    </div></div></section>
-  </main>
-  <footer><div class="wrap"><div><strong>ESPAÇO Segurança do Trabalho</strong><br>Maceió - AL | <a href="mailto:contato@espacoseguranca.com.br">contato@espacoseguranca.com.br</a></div><div>© <span id="ano"></span> ESPAÇO Segurança do Trabalho. Todos os direitos reservados.</div></div></footer>
-  <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
-</body>
-</html>
+<header><strong>＋ ESPAÇO <small>SEGURANÇA DO TRABALHO</small></strong><nav class="nav"><button class="secondary" onclick="show('home')">Início</button><button onclick="show('login')">Portal do Cliente</button><button onclick="show('login')">Área Administrativa</button></nav></header>
+<main id="home"><section class="hero"><h1>Cuidando de pessoas, protegendo o seu negócio!</h1><p>Soluções completas em Saúde e Segurança do Trabalho, com compromisso, experiência e foco na prevenção.</p><button onclick="show('login')">Acessar portal</button></section><section class="section"><h2 style="color:var(--g)">Nossos serviços</h2><div class="cards"><article class="card"><h3>PGR</h3><p>Programa de Gerenciamento de Riscos.</p></article><article class="card"><h3>PCMSO</h3><p>Programa de Controle Médico de Saúde Ocupacional.</p></article><article class="card"><h3>LTCAT</h3><p>Laudo Técnico das Condições Ambientais do Trabalho.</p></article><article class="card"><h3>eSocial</h3><p>Adequação e suporte completo.</p></article><article class="card"><h3>Consultoria em SST</h3><p>Orientação e suporte especializado.</p></article></div></section><section class="section" style="background:var(--bg)"><h2>Por que escolher a ESPAÇO?</h2><p class="muted">Soluções práticas, eficientes e personalizadas para sua empresa.</p></section></main>
+<section id="login" class="wrap hidden"><div class="panel login"><h2 style="color:var(--g)">Acesso à plataforma</h2><p class="muted">Entre com seu e-mail e senha cadastrados.</p><div id="loginMsg" class="notice hidden"></div><form id="loginForm"><div class="field"><label>E-mail</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label>Senha</label><input id="password" type="password" required autocomplete="current-password"></div><button type="submit">Entrar</button></form><p class="muted" style="font-size:12px">O acesso é individual e os documentos são limitados à empresa vinculada ao usuário.</p><button class="secondary" onclick="show('home')">Voltar ao site</button></div></section>
+<section id="app" class="wrap hidden"><div class="row"><div><h2 id="welcome" style="color:var(--g)">Painel</h2><p id="roleInfo" class="muted"></p></div><button class="secondary" style="flex:0 0 auto" id="logout">Sair</button></div><div id="appMsg" class="notice hidden"></div>
+<div id="adminArea" class="hidden"><div class="tabs"><button data-tab="companies" class="active">Empresas</button><button data-tab="docs">Documentos</button></div>
+<div id="tab-companies" class="panel"><h3>Empresas</h3><form id="companyForm" class="row"><input id="companyName" placeholder="Razão social / nome da empresa" required><input id="companyCnpj" placeholder="CNPJ"><button type="submit" style="flex:0 0 auto">Cadastrar</button></form><div class="tablewrap"><table><thead><tr><th>Empresa</th><th>CNPJ</th><th>ID</th></tr></thead><tbody id="companiesList"></tbody></table></div></div>
+<div id="tab-docs" class="panel hidden"><h3>Enviar documento para uma empresa</h3><form id="docForm"><div class="row"><div class="field"><label>Empresa</label><select id="docCompany" required></select></div><div class="field"><label>Título</label><input id="docTitle" required></div><div class="field"><label>Tipo</label><input id="docType" placeholder="PGR, PCMSO, LTCAT..."></div></div><div class="row"><div class="field"><label>Data de vencimento</label><input id="docExpiry" type="date"></div><div class="field"><label>Arquivo</label><input id="docFile" type="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div></div><button type="submit">Enviar documento</button></form><p class="muted">O arquivo será armazenado no bucket privado e associado à empresa selecionada.</p></div></div>
+<div id="clientArea" class="panel hidden"><h3>Documentos da sua empresa</h3><p class="muted">Somente documentos vinculados à sua empresa serão exibidos.</p></div>
+<div class="panel" style="margin-top:16px"><h3 id="docsHeading">Documentos disponíveis</h3><div class="tablewrap"><table><thead><tr><th>Documento</th><th>Tipo</th><th>Validade</th><th>Arquivo</th></tr></thead><tbody id="docsList"></tbody></table></div></div>
+</section>
+<footer>ESPAÇO Segurança do Trabalho · Maceió - AL</footer>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// Configure os dois valores abaixo antes de publicar.
+const SUPABASE_URL = 'https://euhdhemxlgsdjaaofdjf.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__Tz0zuJqnHHslnrFN2gX9A_2t9_uPS8';
+const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('COLE_') && !SUPABASE_PUBLISHABLE_KEY.includes('COLE_');
+const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+let currentUser=null, profile=null, companies=[];
+const $=id=>document.getElementById(id);
+window.show=id=>{['home','login','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)};
+function message(id,msg,type=''){const el=$(id);el.textContent=msg;el.className='notice '+type;el.classList.remove('hidden')}
+function appMessage(msg,type=''){message('appMsg',msg,type)}
+function escapeHtml(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function requireConfig(){if(!configured){show('login');message('loginMsg','Falta configurar a Project URL e a Publishable key no arquivo index.html.','error');return false}return true}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!requireConfig())return;const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){message('loginMsg','Não foi possível entrar: '+error.message,'error');return}await loadSession(data.user)});
+async function loadSession(user){currentUser=user;const {data,error}=await supabase.from('profiles').select('id,full_name,role,company_id').eq('id',user.id).single();if(error||!data){await supabase.auth.signOut();show('login');message('loginMsg','Usuário autenticado, mas sem perfil cadastrado. Peça ao administrador para verificar a tabela profiles.','error');return}profile=data;$('welcome').textContent='Olá, '+(profile.full_name||user.email);$('roleInfo').textContent=profile.role==='admin'?'Administrador da plataforma':'Portal do Cliente';$('adminArea').classList.toggle('hidden',profile.role!=='admin');$('clientArea').classList.toggle('hidden',profile.role==='admin');show('app');if(profile.role==='admin'){await loadCompanies();}await loadDocuments()}
+async function loadCompanies(){const {data,error}=await supabase.from('companies').select('id,name,cnpj').order('name');if(error){appMessage('Erro ao carregar empresas: '+error.message,'error');return}companies=data||[];$('companiesList').innerHTML=companies.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.cnpj||'')}</td><td><small>${c.id}</small></td></tr>`).join('')||'<tr><td colspan="3">Nenhuma empresa cadastrada.</td></tr>';$('docCompany').innerHTML=companies.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}
+$('companyForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('companyName').value.trim(),cnpj=$('companyCnpj').value.trim();const {error}=await supabase.from('companies').insert({name,cnpj:cnpj||null});if(error){appMessage('Não foi possível cadastrar: '+error.message,'error');return}$('companyForm').reset();appMessage('Empresa cadastrada.','ok');await loadCompanies()});
+$('docForm').addEventListener('submit',async e=>{e.preventDefault();const companyId=$('docCompany').value,file=$('docFile').files[0];if(!companyId||!file)return;if(file.size>20*1024*1024){appMessage('O arquivo excede 20 MB.','error');return}const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${companyId}/${crypto.randomUUID()}-${safeName}`;const {error:upErr}=await supabase.storage.from('documentos').upload(path,file,{upsert:false});if(upErr){appMessage('Falha no envio do arquivo: '+upErr.message,'error');return}const {error}=await supabase.from('documents').insert({company_id:companyId,title:$('docTitle').value.trim(),document_type:$('docType').value.trim()||null,file_name:file.name,storage_path:path,expiry_date:$('docExpiry').value||null,uploaded_by:currentUser.id});if(error){appMessage('Arquivo enviado, mas o cadastro falhou. Avise o suporte para conferir o arquivo: '+error.message,'error');return}$('docForm').reset();appMessage('Documento enviado e cadastrado.','ok');await loadDocuments()});
+async function loadDocuments(){let q=supabase.from('documents').select('id,company_id,title,document_type,file_name,storage_path,expiry_date').order('created_at',{ascending:false});const {data,error}=await q;if(error){appMessage('Erro ao carregar documentos: '+error.message,'error');return}const rows=data||[];$('docsList').innerHTML='';for(const d of rows){const {data:linkData,error:linkErr}=await supabase.storage.from('documentos').createSignedUrl(d.storage_path,60);const tr=document.createElement('tr');const td1=document.createElement('td');td1.textContent=d.title;const td2=document.createElement('td');td2.textContent=d.document_type||'—';const td3=document.createElement('td');td3.textContent=d.expiry_date||'—';const td4=document.createElement('td');if(linkData?.signedUrl&&!linkErr){const a=document.createElement('a');a.href=linkData.signedUrl;a.target='_blank';a.rel='noopener';a.textContent=d.file_name||'Abrir arquivo';a.style.color='#0d562b';a.style.fontWeight='bold';td4.append(a)}else td4.textContent='Sem acesso ao arquivo';tr.append(td1,td2,td3,td4);$('docsList').append(tr)}if(!rows.length)$('docsList').innerHTML='<tr><td colspan="4">Nenhum documento disponível.</td></tr>'}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('tab-companies').classList.toggle('hidden',b.dataset.tab!=='companies');$('tab-docs').classList.toggle('hidden',b.dataset.tab!=='docs')}));
+$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();currentUser=null;profile=null;show('home')});
+if(configured){const {data:{session}}=await supabase.auth.getSession();if(session)await loadSession(session.user)}
+</script>
+</body></html>
