@@ -1,45 +1,705 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESPAÇO Segurança do Trabalho</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESPAÇO Segurança do Trabalho</title>
 <style>
-:root{--g:#0d562b;--g2:#1b8b42;--bg:#f4f7f5;--line:#d7e2db;--txt:#1c241f}*{box-sizing:border-box}body{margin:0;font:15px Arial,sans-serif;color:var(--txt);background:#fff}button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:var(--g2);color:white;font-weight:700}.secondary{background:#eef4ef;color:var(--g)}header{padding:16px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:15px;flex-wrap:wrap}header strong{color:var(--g);font-size:20px}.nav{display:flex;gap:9px;flex-wrap:wrap}.hero{padding:70px 7%;background:linear-gradient(110deg,#083b1e,#1b8b42);color:white}.hero h1{font-size:clamp(32px,5vw,52px);max-width:700px;margin:0 0 16px}.hero p{max-width:650px;line-height:1.6}.section{padding:42px 7%}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.card,.panel{border:1px solid var(--line);border-radius:12px;padding:18px;background:white}.card h3{color:var(--g)}.muted{color:#607067}.hidden{display:none!important}.wrap{max-width:1200px;margin:auto;padding:28px 5%}.login{max-width:430px;margin:35px auto}.field{display:grid;gap:6px;margin:13px 0}.field input,.field select{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:7px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button.active{background:var(--g)}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5ece7;font-size:14px}th{color:var(--g)}.tablewrap{overflow:auto}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.notice{padding:12px;border-radius:8px;background:#fff8df;color:#755600;margin:12px 0}.ok{background:#e5f7eb;color:#166534}.error{background:#fee2e2;color:#991b1b}footer{background:#121714;color:#e4ebe6;padding:25px 7%}@media(max-width:600px){.hero{padding:45px 6%}.wrap{padding:20px 4%}}
+:root{--g:#0d562b;--g2:#1b8b42;--bg:#f4f7f5;--line:#d7e2db;--txt:#1c241f}
+*{box-sizing:border-box}
+body{margin:0;font:15px Arial,sans-serif;color:var(--txt);background:#fff}
+button,input,select{font:inherit}
+button,.btn{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:var(--g2);color:white;font-weight:700}
+button:disabled{opacity:.6;cursor:wait}
+.secondary{background:#eef4ef;color:var(--g)}
+header{padding:16px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:15px;flex-wrap:wrap}
+header strong{color:var(--g);font-size:20px}
+.nav{display:flex;gap:9px;flex-wrap:wrap}
+.hero{padding:70px 7%;background:linear-gradient(110deg,#083b1e,#1b8b42);color:white}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:700px;margin:0 0 16px}
+.hero p{max-width:650px;line-height:1.6}
+.section{padding:42px 7%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card,.panel{border:1px solid var(--line);border-radius:12px;padding:18px;background:white}
+.card h3{color:var(--g)}
+.muted{color:#607067}
+.hidden{display:none!important}
+.wrap{max-width:1200px;margin:auto;padding:28px 5%}
+.login{max-width:430px;margin:35px auto}
+.field{display:grid;gap:6px;margin:13px 0}
+.field input,.field select{width:100%;padding:11px;border:1px solid #cbd8cf;border-radius:7px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button.active{background:var(--g)}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e5ece7;font-size:14px}
+th{color:var(--g)}
+.tablewrap{overflow:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:0}
+.notice{padding:12px;border-radius:8px;background:#fff8df;color:#755600;margin:12px 0}
+.ok{background:#e5f7eb;color:#166534}
+.error{background:#fee2e2;color:#991b1b}
+.smallbtn{padding:7px 10px;font-size:12px}
+footer{background:#121714;color:#e4ebe6;padding:25px 7%}
+@media(max-width:600px){.hero{padding:45px 6%}.wrap{padding:20px 4%}}
 </style>
 </head>
 <body>
-<header><strong>＋ ESPAÇO <small>SEGURANÇA DO TRABALHO</small></strong><nav class="nav"><button class="secondary" onclick="show('home')">Início</button><button onclick="show('login')">Portal do Cliente</button><button onclick="show('login')">Área Administrativa</button></nav></header>
-<main id="home"><section class="hero"><h1>Cuidando de pessoas, protegendo o seu negócio!</h1><p>Soluções completas em Saúde e Segurança do Trabalho, com compromisso, experiência e foco na prevenção.</p><button onclick="show('login')">Acessar portal</button></section><section class="section"><h2 style="color:var(--g)">Nossos serviços</h2><div class="cards"><article class="card"><h3>PGR</h3><p>Programa de Gerenciamento de Riscos.</p></article><article class="card"><h3>PCMSO</h3><p>Programa de Controle Médico de Saúde Ocupacional.</p></article><article class="card"><h3>LTCAT</h3><p>Laudo Técnico das Condições Ambientais do Trabalho.</p></article><article class="card"><h3>eSocial</h3><p>Adequação e suporte completo.</p></article><article class="card"><h3>Consultoria em SST</h3><p>Orientação e suporte especializado.</p></article></div></section><section class="section" style="background:var(--bg)"><h2>Por que escolher a ESPAÇO?</h2><p class="muted">Soluções práticas, eficientes e personalizadas para sua empresa.</p></section></main>
-<section id="login" class="wrap hidden"><div class="panel login"><h2 style="color:var(--g)">Acesso à plataforma</h2><p class="muted">Entre com seu e-mail e senha cadastrados.</p><div id="loginMsg" class="notice hidden"></div><form id="loginForm"><div class="field"><label>E-mail</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label>Senha</label><input id="password" type="password" required autocomplete="current-password"></div><button type="submit">Entrar</button></form><p class="muted" style="font-size:12px">O acesso é individual e os documentos são limitados à empresa vinculada ao usuário.</p><button class="secondary" onclick="show('home')">Voltar ao site</button></div></section>
-<section id="app" class="wrap hidden"><div class="row"><div><h2 id="welcome" style="color:var(--g)">Painel</h2><p id="roleInfo" class="muted"></p></div><button class="secondary" style="flex:0 0 auto" id="logout">Sair</button></div><div id="appMsg" class="notice hidden"></div>
-<div id="adminArea" class="hidden"><div class="tabs"><button data-tab="companies" class="active">Empresas</button><button data-tab="docs">Documentos</button></div>
-<div id="tab-companies" class="panel"><h3>Empresas</h3><form id="companyForm" class="row"><input id="companyName" placeholder="Razão social / nome da empresa" required><input id="companyCnpj" placeholder="CNPJ"><button type="submit" style="flex:0 0 auto">Cadastrar</button></form><div class="tablewrap"><table><thead><tr><th>Empresa</th><th>CNPJ</th><th>ID</th></tr></thead><tbody id="companiesList"></tbody></table></div></div>
-<div id="tab-docs" class="panel hidden"><h3>Enviar documento para uma empresa</h3><form id="docForm"><div class="row"><div class="field"><label>Empresa</label><select id="docCompany" required></select></div><div class="field"><label>Título</label><input id="docTitle" required></div><div class="field"><label>Tipo</label><input id="docType" placeholder="PGR, PCMSO, LTCAT..."></div></div><div class="row"><div class="field"><label>Data de vencimento</label><input id="docExpiry" type="date"></div><div class="field"><label>Arquivo</label><input id="docFile" type="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div></div><button type="submit">Enviar documento</button></form><p class="muted">O arquivo será armazenado no bucket privado e associado à empresa selecionada.</p></div></div>
-<div id="clientArea" class="panel hidden"><h3>Documentos da sua empresa</h3><p class="muted">Somente documentos vinculados à sua empresa serão exibidos.</p></div>
-<div class="panel" style="margin-top:16px"><h3 id="docsHeading">Documentos disponíveis</h3><div class="tablewrap"><table><thead><tr><th>Documento</th><th>Tipo</th><th>Validade</th><th>Arquivo</th></tr></thead><tbody id="docsList"></tbody></table></div></div>
+
+<header>
+<strong>＋ ESPAÇO <small>SEGURANÇA DO TRABALHO</small></strong>
+<nav class="nav">
+<button class="secondary" onclick="show('home')">Início</button>
+<button onclick="show('login')">Portal do Cliente</button>
+<button onclick="show('login')">Área Administrativa</button>
+</nav>
+</header>
+
+<main id="home">
+<section class="hero">
+<h1>Cuidando de pessoas, protegendo o seu negócio!</h1>
+<p>Soluções completas em Saúde e Segurança do Trabalho, com compromisso, experiência e foco na prevenção.</p>
+<button onclick="show('login')">Acessar portal</button>
 </section>
+<section class="section">
+<h2 style="color:var(--g)">Nossos serviços</h2>
+<div class="cards">
+<article class="card"><h3>PGR</h3><p>Programa de Gerenciamento de Riscos.</p></article>
+<article class="card"><h3>PCMSO</h3><p>Programa de Controle Médico de Saúde Ocupacional.</p></article>
+<article class="card"><h3>LTCAT</h3><p>Laudo Técnico das Condições Ambientais do Trabalho.</p></article>
+<article class="card"><h3>eSocial</h3><p>Adequação e suporte completo.</p></article>
+<article class="card"><h3>Consultoria em SST</h3><p>Orientação e suporte especializado.</p></article>
+</div>
+</section>
+<section class="section" style="background:var(--bg)">
+<h2>Por que escolher a ESPAÇO?</h2>
+<p class="muted">Soluções práticas, eficientes e personalizadas para sua empresa.</p>
+</section>
+</main>
+
+<section id="login" class="wrap hidden">
+<div class="panel login">
+<h2 style="color:var(--g)">Acesso à plataforma</h2>
+<p class="muted">Entre com seu e-mail e senha cadastrados.</p>
+<div id="loginMsg" class="notice hidden"></div>
+<form id="loginForm">
+<div class="field">
+<label>E-mail</label>
+<input id="email" type="email" required autocomplete="username">
+</div>
+<div class="field">
+<label>Senha</label>
+<input id="password" type="password" required autocomplete="current-password">
+</div>
+<button type="submit">Entrar</button>
+</form>
+<p class="muted" style="font-size:12px">O acesso é individual e os documentos são limitados à empresa vinculada ao usuário.</p>
+<button class="secondary" onclick="show('home')">Voltar ao site</button>
+</div>
+</section>
+
+<section id="setPassword" class="wrap hidden">
+<div class="panel login">
+<h2 style="color:var(--g)">Crie sua senha</h2>
+<p class="muted">Defina uma senha para acessar o portal da sua empresa.</p>
+<div id="passwordMsg" class="notice hidden"></div>
+<form id="setPasswordForm">
+<div class="field">
+<label>Nova senha</label>
+<input id="newPassword" type="password" minlength="8" required autocomplete="new-password">
+</div>
+<div class="field">
+<label>Confirme a nova senha</label>
+<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password">
+</div>
+<button type="submit">Salvar senha e acessar</button>
+</form>
+</div>
+</section>
+
+<section id="app" class="wrap hidden">
+<div class="row">
+<div>
+<h2 id="welcome" style="color:var(--g)">Painel</h2>
+<p id="roleInfo" class="muted"></p>
+</div>
+<button class="secondary" style="flex:0 0 auto" id="logout">Sair</button>
+</div>
+<div id="appMsg" class="notice hidden"></div>
+
+<div id="adminArea" class="hidden">
+<div class="tabs">
+<button data-tab="companies" class="active">Empresas</button>
+<button data-tab="users">Usuários e acessos</button>
+<button data-tab="docs">Documentos</button>
+</div>
+
+<div id="tab-companies" class="panel">
+<h3>Empresas</h3>
+<form id="companyForm" class="row">
+<input id="companyName" placeholder="Razão social / nome da empresa" required>
+<input id="companyCnpj" placeholder="CNPJ">
+<button type="submit" style="flex:0 0 auto">Cadastrar</button>
+</form>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Empresa</th><th>CNPJ</th><th>ID</th></tr></thead>
+<tbody id="companiesList"></tbody>
+</table>
+</div>
+</div>
+
+<div id="tab-users" class="panel hidden">
+<h3>Criar acesso de funcionário</h3>
+<p class="muted">Cadastre o funcionário e escolha a empresa que ele poderá consultar.</p>
+
+<form id="inviteForm">
+<div class="row">
+<div class="field">
+<label>Nome do funcionário</label>
+<input id="inviteName" placeholder="Nome completo" required>
+</div>
+<div class="field">
+<label>E-mail do funcionário</label>
+<input id="inviteEmail" type="email" placeholder="email@empresa.com.br" required>
+</div>
+</div>
+<div class="field">
+<label>Empresa que poderá acessar</label>
+<select id="inviteCompany" required>
+<option value="">Selecione uma empresa</option>
+</select>
+</div>
+<button id="inviteButton" type="submit">Enviar convite por e-mail</button>
+</form>
+
+<div id="inviteMsg" class="notice hidden"></div>
+
+<div class="notice">
+<strong>Como funciona:</strong> o funcionário receberá um e-mail de convite do Supabase. Ao abrir o convite, poderá criar a própria senha. Você poderá copiar uma mensagem com o endereço do portal, o e-mail e a empresa para encaminhar a ele.
+</div>
+
+<h3>Usuários e convites registrados</h3>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>E-mail</th><th>Empresa</th><th>Registro</th><th>Ação</th></tr>
+</thead>
+<tbody id="invitesList"></tbody>
+</table>
+</div>
+</div>
+
+<div id="tab-docs" class="panel hidden">
+<h3>Enviar documento para uma empresa</h3>
+<form id="docForm">
+<div class="row">
+<div class="field">
+<label>Empresa</label>
+<select id="docCompany" required></select>
+</div>
+<div class="field">
+<label>Título</label>
+<input id="docTitle" required>
+</div>
+<div class="field">
+<label>Tipo</label>
+<input id="docType" placeholder="PGR, PCMSO, LTCAT...">
+</div>
+</div>
+<div class="row">
+<div class="field">
+<label>Data de vencimento</label>
+<input id="docExpiry" type="date">
+</div>
+<div class="field">
+<label>Arquivo</label>
+<input id="docFile" type="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png">
+</div>
+</div>
+<button type="submit">Enviar documento</button>
+</form>
+<p class="muted">O arquivo será armazenado no bucket privado e associado à empresa selecionada.</p>
+</div>
+</div>
+
+<div id="clientArea" class="panel hidden">
+<h3>Documentos da sua empresa</h3>
+<p class="muted">Somente documentos vinculados à sua empresa serão exibidos.</p>
+</div>
+
+<div class="panel" style="margin-top:16px">
+<h3 id="docsHeading">Documentos disponíveis</h3>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Documento</th><th>Tipo</th><th>Validade</th><th>Arquivo</th></tr>
+</thead>
+<tbody id="docsList"></tbody>
+</table>
+</div>
+</div>
+</section>
+
 <footer>ESPAÇO Segurança do Trabalho · Maceió - AL</footer>
+
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-// Configure os dois valores abaixo antes de publicar.
+
 const SUPABASE_URL = 'https://euhdhemxlgsdjaaofdjf.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__Tz0zuJqnHHslnrFN2gX9A_2t9_uPS8';
-const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('COLE_') && !SUPABASE_PUBLISHABLE_KEY.includes('COLE_');
-const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
-let currentUser=null, profile=null, companies=[];
-const $=id=>document.getElementById(id);
-window.show=id=>{['home','login','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)};
-function message(id,msg,type=''){const el=$(id);el.textContent=msg;el.className='notice '+type;el.classList.remove('hidden')}
-function appMessage(msg,type=''){message('appMsg',msg,type)}
-function escapeHtml(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function requireConfig(){if(!configured){show('login');message('loginMsg','Falta configurar a Project URL e a Publishable key no arquivo index.html.','error');return false}return true}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!requireConfig())return;const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){message('loginMsg','Não foi possível entrar: '+error.message,'error');return}await loadSession(data.user)});
-async function loadSession(user){currentUser=user;const {data,error}=await supabase.from('profiles').select('id,full_name,role,company_id').eq('id',user.id).single();if(error||!data){await supabase.auth.signOut();show('login');message('loginMsg','Usuário autenticado, mas sem perfil cadastrado. Peça ao administrador para verificar a tabela profiles.','error');return}profile=data;$('welcome').textContent='Olá, '+(profile.full_name||user.email);$('roleInfo').textContent=profile.role==='admin'?'Administrador da plataforma':'Portal do Cliente';$('adminArea').classList.toggle('hidden',profile.role!=='admin');$('clientArea').classList.toggle('hidden',profile.role==='admin');show('app');if(profile.role==='admin'){await loadCompanies();}await loadDocuments()}
-async function loadCompanies(){const {data,error}=await supabase.from('companies').select('id,name,cnpj').order('name');if(error){appMessage('Erro ao carregar empresas: '+error.message,'error');return}companies=data||[];$('companiesList').innerHTML=companies.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.cnpj||'')}</td><td><small>${c.id}</small></td></tr>`).join('')||'<tr><td colspan="3">Nenhuma empresa cadastrada.</td></tr>';$('docCompany').innerHTML=companies.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}
-$('companyForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('companyName').value.trim(),cnpj=$('companyCnpj').value.trim();const {error}=await supabase.from('companies').insert({name,cnpj:cnpj||null});if(error){appMessage('Não foi possível cadastrar: '+error.message,'error');return}$('companyForm').reset();appMessage('Empresa cadastrada.','ok');await loadCompanies()});
-$('docForm').addEventListener('submit',async e=>{e.preventDefault();const companyId=$('docCompany').value,file=$('docFile').files[0];if(!companyId||!file)return;if(file.size>20*1024*1024){appMessage('O arquivo excede 20 MB.','error');return}const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${companyId}/${crypto.randomUUID()}-${safeName}`;const {error:upErr}=await supabase.storage.from('documentos').upload(path,file,{upsert:false});if(upErr){appMessage('Falha no envio do arquivo: '+upErr.message,'error');return}const {error}=await supabase.from('documents').insert({company_id:companyId,title:$('docTitle').value.trim(),document_type:$('docType').value.trim()||null,file_name:file.name,storage_path:path,expiry_date:$('docExpiry').value||null,uploaded_by:currentUser.id});if(error){appMessage('Arquivo enviado, mas o cadastro falhou. Avise o suporte para conferir o arquivo: '+error.message,'error');return}$('docForm').reset();appMessage('Documento enviado e cadastrado.','ok');await loadDocuments()});
-async function loadDocuments(){let q=supabase.from('documents').select('id,company_id,title,document_type,file_name,storage_path,expiry_date').order('created_at',{ascending:false});const {data,error}=await q;if(error){appMessage('Erro ao carregar documentos: '+error.message,'error');return}const rows=data||[];$('docsList').innerHTML='';for(const d of rows){const {data:linkData,error:linkErr}=await supabase.storage.from('documentos').createSignedUrl(d.storage_path,60);const tr=document.createElement('tr');const td1=document.createElement('td');td1.textContent=d.title;const td2=document.createElement('td');td2.textContent=d.document_type||'—';const td3=document.createElement('td');td3.textContent=d.expiry_date||'—';const td4=document.createElement('td');if(linkData?.signedUrl&&!linkErr){const a=document.createElement('a');a.href=linkData.signedUrl;a.target='_blank';a.rel='noopener';a.textContent=d.file_name||'Abrir arquivo';a.style.color='#0d562b';a.style.fontWeight='bold';td4.append(a)}else td4.textContent='Sem acesso ao arquivo';tr.append(td1,td2,td3,td4);$('docsList').append(tr)}if(!rows.length)$('docsList').innerHTML='<tr><td colspan="4">Nenhum documento disponível.</td></tr>'}
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('tab-companies').classList.toggle('hidden',b.dataset.tab!=='companies');$('tab-docs').classList.toggle('hidden',b.dataset.tab!=='docs')}));
-$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();currentUser=null;profile=null;show('home')});
-if(configured){const {data:{session}}=await supabase.auth.getSession();if(session)await loadSession(session.user)}
+
+const configured =
+  SUPABASE_URL.startsWith('https://') &&
+  !SUPABASE_URL.includes('COLE_') &&
+  !SUPABASE_PUBLISHABLE_KEY.includes('COLE_');
+
+const supabase = configured
+  ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
+
+const PORTAL_URL = window.location.origin;
+
+let currentUser = null;
+let profile = null;
+let companies = [];
+
+const $ = id => document.getElementById(id);
+
+window.show = id => {
+  ['home','login','app','setPassword'].forEach(x =>
+    $(x).classList.toggle('hidden', x !== id)
+  );
+  window.scrollTo(0,0);
+};
+
+function message(id,msg,type='') {
+  const el = $(id);
+  el.textContent = msg;
+  el.className = 'notice ' + type;
+  el.classList.remove('hidden');
+}
+
+function appMessage(msg,type='') {
+  message('appMsg',msg,type);
+}
+
+function escapeHtml(v='') {
+  return String(v).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function requireConfig() {
+  if (!configured) {
+    show('login');
+    message('loginMsg','Falta configurar a Project URL e a Publishable key no arquivo index.html.','error');
+    return false;
+  }
+  return true;
+}
+
+function selectTab(tab) {
+  document.querySelectorAll('[data-tab]').forEach(b =>
+    b.classList.toggle('active',b.dataset.tab===tab)
+  );
+  ['companies','users','docs'].forEach(name =>
+    $('tab-'+name).classList.toggle('hidden',name!==tab)
+  );
+}
+
+document.querySelectorAll('[data-tab]').forEach(b =>
+  b.addEventListener('click',()=>selectTab(b.dataset.tab))
+);
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!requireConfig()) return;
+
+  const {data,error} = await supabase.auth.signInWithPassword({
+    email:$('email').value.trim(),
+    password:$('password').value
+  });
+
+  if(error) {
+    message('loginMsg','Não foi possível entrar: '+error.message,'error');
+    return;
+  }
+
+  await loadSession(data.user);
+});
+
+async function loadSession(user) {
+  currentUser = user;
+
+  const {data,error} = await supabase
+    .from('profiles')
+    .select('id,full_name,role,company_id')
+    .eq('id',user.id)
+    .single();
+
+  if(error || !data) {
+    await supabase.auth.signOut();
+    currentUser = null;
+    profile = null;
+    show('login');
+    message('loginMsg','Usuário autenticado, mas sem perfil cadastrado. Peça ao administrador para verificar a tabela profiles.','error');
+    return;
+  }
+
+  profile = data;
+
+  $('welcome').textContent = 'Olá, '+(profile.full_name||user.email);
+  $('roleInfo').textContent =
+    profile.role==='admin' ? 'Administrador da plataforma' : 'Portal do Cliente';
+
+  $('adminArea').classList.toggle('hidden',profile.role!=='admin');
+  $('clientArea').classList.toggle('hidden',profile.role==='admin');
+
+  show('app');
+
+  if(profile.role==='admin') {
+    selectTab('companies');
+    await loadCompanies();
+    await loadInvites();
+  }
+
+  await loadDocuments();
+}
+
+async function loadCompanies() {
+  const {data,error} = await supabase
+    .from('companies')
+    .select('id,name,cnpj')
+    .order('name');
+
+  if(error) {
+    appMessage('Erro ao carregar empresas: '+error.message,'error');
+    return;
+  }
+
+  companies = data||[];
+
+  $('companiesList').innerHTML = companies.map(c=>`
+    <tr>
+      <td>${escapeHtml(c.name)}</td>
+      <td>${escapeHtml(c.cnpj||'')}</td>
+      <td><small>${escapeHtml(c.id)}</small></td>
+    </tr>
+  `).join('') || '<tr><td colspan="3">Nenhuma empresa cadastrada.</td></tr>';
+
+  const options = companies.map(c =>
+    `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}${c.cnpj?' - '+escapeHtml(c.cnpj):''}</option>`
+  ).join('');
+
+  $('docCompany').innerHTML =
+    '<option value="">Selecione uma empresa</option>'+options;
+
+  $('inviteCompany').innerHTML =
+    '<option value="">Selecione uma empresa</option>'+options;
+}
+
+$('companyForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const name = $('companyName').value.trim();
+  const cnpj = $('companyCnpj').value.trim();
+
+  const {error} = await supabase
+    .from('companies')
+    .insert({name,cnpj:cnpj||null});
+
+  if(error) {
+    appMessage('Não foi possível cadastrar: '+error.message,'error');
+    return;
+  }
+
+  $('companyForm').reset();
+  appMessage('Empresa cadastrada.','ok');
+  await loadCompanies();
+});
+
+$('inviteForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const email = $('inviteEmail').value.trim().toLowerCase();
+  const fullName = $('inviteName').value.trim();
+  const companyId = $('inviteCompany').value;
+
+  if(!companyId) {
+    message('inviteMsg','Selecione a empresa do funcionário.','error');
+    return;
+  }
+
+  const company = companies.find(c=>c.id===companyId);
+
+  if(!company) {
+    message('inviteMsg','Empresa não encontrada. Atualize a página e tente novamente.','error');
+    return;
+  }
+
+  const button = $('inviteButton');
+  button.disabled = true;
+  button.textContent = 'Enviando convite...';
+
+  try {
+    const {data,error} = await supabase.functions.invoke('invite-client',{
+      body:{
+        email,
+        full_name:fullName,
+        company_id:companyId
+      }
+    });
+
+    if(error) {
+      let detail = error.message || 'Erro ao chamar a função.';
+      try {
+        if(error.context) {
+          const response = await error.context.json();
+          if(response?.error) detail = response.error;
+        }
+      } catch {}
+      message('inviteMsg','Não foi possível enviar o convite: '+detail,'error');
+      return;
+    }
+
+    if(data?.error || !data?.success) {
+      message('inviteMsg',data?.error || 'O convite não foi confirmado.','error');
+      return;
+    }
+
+    message('inviteMsg','Convite enviado para '+email+'. Oriente o funcionário a verificar a caixa de entrada e a pasta de spam.','ok');
+
+    $('inviteForm').reset();
+    await loadInvites();
+
+  } catch(err) {
+    message('inviteMsg','Erro ao enviar convite: '+(err.message||err),'error');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Enviar convite por e-mail';
+  }
+});
+
+async function loadInvites() {
+  const {data,error} = await supabase
+    .from('client_invites')
+    .select('id,email,company_id,created_at,accepted_at')
+    .order('created_at',{ascending:false});
+
+  if(error) {
+    $('invitesList').innerHTML =
+      '<tr><td colspan="4">Não foi possível carregar os convites: '+escapeHtml(error.message)+'</td></tr>';
+    return;
+  }
+
+  const invites = data||[];
+
+  $('invitesList').innerHTML = invites.map(invite=>{
+    const company = companies.find(c=>c.id===invite.company_id);
+    const companyName = company?.name || 'Empresa não identificada';
+    const date = invite.created_at
+      ? new Date(invite.created_at).toLocaleDateString('pt-BR')
+      : '—';
+
+    return `
+      <tr>
+        <td>${escapeHtml(invite.email)}</td>
+        <td>${escapeHtml(companyName)}</td>
+        <td>${date}</td>
+        <td>
+          <button class="smallbtn secondary copy-invite"
+            data-email="${escapeHtml(invite.email)}"
+            data-company="${escapeHtml(companyName)}">
+            Copiar dados
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="4">Nenhum convite registrado.</td></tr>';
+}
+
+$('invitesList').addEventListener('click',async e=>{
+  const button = e.target.closest('.copy-invite');
+  if(!button) return;
+
+  const email = button.dataset.email;
+  const company = button.dataset.company;
+
+  const text =
+`Olá!
+
+Seu acesso ao portal ESPAÇO Segurança do Trabalho foi solicitado.
+
+Portal: ${PORTAL_URL}
+E-mail de acesso: ${email}
+Empresa vinculada: ${company}
+
+Você receberá um e-mail de convite para criar sua própria senha. Abra o convite e siga as instruções.
+
+Não compartilhe sua senha com outras pessoas.`;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    message('inviteMsg','Mensagem de acesso copiada. Agora você pode colar e enviar ao funcionário.','ok');
+  } catch {
+    message('inviteMsg','Não foi possível copiar automaticamente. Selecione e copie os dados manualmente.','error');
+  }
+});
+
+$('docForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const companyId = $('docCompany').value;
+  const file = $('docFile').files[0];
+
+  if(!companyId||!file) return;
+
+  if(file.size>20*1024*1024) {
+    appMessage('O arquivo excede 20 MB.','error');
+    return;
+  }
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const path = `${companyId}/${crypto.randomUUID()}-${safeName}`;
+
+  const {error:upErr} = await supabase
+    .storage.from('documentos')
+    .upload(path,file,{upsert:false});
+
+  if(upErr) {
+    appMessage('Falha no envio do arquivo: '+upErr.message,'error');
+    return;
+  }
+
+  const {error} = await supabase.from('documents').insert({
+    company_id:companyId,
+    title:$('docTitle').value.trim(),
+    document_type:$('docType').value.trim()||null,
+    file_name:file.name,
+    storage_path:path,
+    expiry_date:$('docExpiry').value||null,
+    uploaded_by:currentUser.id
+  });
+
+  if(error) {
+    appMessage('Arquivo enviado, mas o cadastro falhou. Avise o suporte para conferir o arquivo: '+error.message,'error');
+    return;
+  }
+
+  $('docForm').reset();
+  appMessage('Documento enviado e cadastrado.','ok');
+  await loadDocuments();
+});
+
+async function loadDocuments() {
+  const {data,error} = await supabase
+    .from('documents')
+    .select('id,company_id,title,document_type,file_name,storage_path,expiry_date')
+    .order('created_at',{ascending:false});
+
+  if(error) {
+    appMessage('Erro ao carregar documentos: '+error.message,'error');
+    return;
+  }
+
+  const rows = data||[];
+  $('docsList').innerHTML = '';
+
+  for(const d of rows) {
+    const {data:linkData,error:linkErr} = await supabase
+      .storage.from('documentos')
+      .createSignedUrl(d.storage_path,60);
+
+    const tr = document.createElement('tr');
+
+    const td1 = document.createElement('td');
+    td1.textContent = d.title;
+
+    const td2 = document.createElement('td');
+    td2.textContent = d.document_type||'—';
+
+    const td3 = document.createElement('td');
+    td3.textContent = d.expiry_date||'—';
+
+    const td4 = document.createElement('td');
+
+    if(linkData?.signedUrl&&!linkErr) {
+      const a = document.createElement('a');
+      a.href = linkData.signedUrl;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = d.file_name||'Abrir arquivo';
+      a.style.color = '#0d562b';
+      a.style.fontWeight = 'bold';
+      td4.append(a);
+    } else {
+      td4.textContent = 'Sem acesso ao arquivo';
+    }
+
+    tr.append(td1,td2,td3,td4);
+    $('docsList').append(tr);
+  }
+
+  if(!rows.length) {
+    $('docsList').innerHTML =
+      '<tr><td colspan="4">Nenhum documento disponível.</td></tr>';
+  }
+}
+
+$('setPasswordForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const password = $('newPassword').value;
+  const confirm = $('confirmPassword').value;
+
+  if(password.length<8) {
+    message('passwordMsg','A senha precisa ter pelo menos 8 caracteres.','error');
+    return;
+  }
+
+  if(password!==confirm) {
+    message('passwordMsg','As senhas não conferem.','error');
+    return;
+  }
+
+  const {data,error} = await supabase.auth.updateUser({password});
+
+  if(error) {
+    message('passwordMsg','Não foi possível salvar a senha: '+error.message,'error');
+    return;
+  }
+
+  message('passwordMsg','Senha criada. Abrindo seu portal...','ok');
+
+  if(data.user) {
+    await loadSession(data.user);
+  }
+});
+
+$('logout').addEventListener('click',async()=>{
+  await supabase.auth.signOut();
+  currentUser = null;
+  profile = null;
+  show('home');
+});
+
+if(configured) {
+  const {data:{session}} = await supabase.auth.getSession();
+
+  const inviteFlow = /type=(invite|recovery)/.test(window.location.hash);
+
+  if(inviteFlow && session) {
+    show('setPassword');
+  } else if(session) {
+    await loadSession(session.user);
+  }
+}
 </script>
-</body></html>
+</body>
+</html>
