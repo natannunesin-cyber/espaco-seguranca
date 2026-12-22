@@ -180,4 +180,4 @@ export default function Home() {
                 <span className="rounded-full bg-white/15 px-4 py-2 text-xs font-bold">
                   ESPAÇO SST
                 </span>
-              </div
+              </div>
