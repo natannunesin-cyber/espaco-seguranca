@@ -1,5 +1,15 @@
-"use client";
+import Link from "next/link";
 
-import React from "react"; import Link from "next/link";
-
-export default function HomePage() { return ( <main className="min-h-screen bg-[#063918] text-white flex flex-col items-center justify-center px-6 py-16 text-center"> <div className="max-w-2xl space-y-6 bg-white text-[#111F16] rounded-3xl p-8 sm:p-10 shadow-2xl border-4 border-[#009B3A]/30"> <span className="inline-block px-3.5 py-1 rounded-full bg-[#E8F5EC] text-[#009B3A] font-bold text-xs uppercase tracking-wider"> Espaço Segurança do Trabalho </span> <h1 className="text-3xl sm:text-4xl font-black tracking-tight"> Gestão Completa de SST no <span className="text-[#009B3A]">eSocial</span> </h1> <p className="text-[#4B5E52] text-base leading-relaxed"> Envio e acompanhamento de eventos S-2210, S-2220 e S-2240, laudos técnicos (PGR, PCMSO, LTCAT) e treinamentos de NRs. </p> <div className="flex flex-wrap items-center justify-center gap-3 pt-2"> <Link href="/app" className="px-6 py-3 rounded-xl bg-[#009B3A] hover:bg-[#007A2E] text-white font-bold text-sm" > Área do Cliente </Link> <Link href="/admin" className="px-6 py-3 rounded-xl bg-[#063918] hover:bg-[#04240F] text-white font-bold text-sm" > Painel Admin </Link> <Link href="/login" className="px-6 py-3 rounded-xl border border-[#063918]/20 text-[#063918] font-bold text-sm" > Login </Link> </div> </div> </main> ); }
+export default function ComingSoonPage() {
+  return (
+    <main className="coming-soon">
+      <section className="coming-soon__card">
+        <div className="coming-soon__mark">ES</div>
+        <p className="coming-soon__eyebrow">ESPAÇO SEGURANÇA DO TRABALHO</p>
+        <h1>Área em implantação</h1>
+        <p>Esta funcionalidade será disponibilizada em uma próxima etapa, após a integração segura com o Supabase.</p>
+        <Link href="/" className="coming-soon__link">Voltar ao site</Link>
+      </section>
+    </main>
+  );
+}
